@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRS | Neural Peer Review Hub</title>
+  <meta name="author" content="Sekhar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100..900&family=Quicksand:wght@300..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdfdfd;
+      --review: #4f46e5;
+      --review-dim: rgba(79, 70, 229, 0.05);
+      --text: #1e293b;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Public Sans', sans-serif;
+      background-image: 
+        radial-gradient(circle at 100% 0%, rgba(79, 70, 229, 0.02) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    header {
+      margin-bottom: 70px;
+      border-bottom: 2px solid var(--review);
+      padding-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: -1px;
+      color: var(--text);
+    }
+
+    .system-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--review);
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px;
+      border-radius: 2px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      color: #71717a;
+    }
+
+    .consensus-gauge {
+      margin-top: 20px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 2px;
+      background: #f1f5f9;
+      appearance: none;
+      outline: none;
+      margin-bottom: 25px;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 12px; height: 12px;
+      background: var(--review);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: #f8fafc;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    #progressBar {
+      height: 100%;
+      background: var(--review);
+      transition: 1s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .consensus-gauge:hover #progressBar {
+      filter: drop-shadow(0 0 10px var(--review));
+      transform: scaleY(1.2);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type=text], textarea {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--review);
+      background: #fff;
+    }
+
+    button[type=submit] {
+      background: var(--review);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    #taskList {
+      list-style: none;
+      margin-top: 25px;
+    }
+
+    #taskList li {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      color: #475569;
+    }
+
+    .rm-btn {
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    #themeToggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #94a3b8;
+      font-size: 0.6rem;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <div class="system-label">Consensus Protocol Beta // <span style="font-weight: 800; color: var(--text);">LEAD RESEARCHER: SEKHAR</span></div>
+        <h1>PRS</h1>
+      </div>
+      <button id="themeToggle">Recalibrate Research</button>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Submission Consensus</h2>
+        <div class="consensus-gauge">
+          <input id="progressInput" type="range" min="0" max="100" value="35" />
+          <div class="progress-track"><div id="progressBar" style="width: 35%;"></div></div>
+          <p style="margin-top: 20px; font-size: 0.8rem; font-family: 'Space Grotesk';">CONFIRMATION DEPTH: <span id="progressLabel" style="color: var(--review); font-weight: 700;">35</span>%</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Review Directives</h2>
+        <form id="taskForm">
+          <input id="taskInput" type="text" placeholder="Designate critique hook..." required />
+          <button type="submit">Deploy Strategy</button>
+        </form>
+        <ul id="taskList"></ul>
+      </section>
+
+      <section class="card" style="grid-column: span 2;">
+        <h2>Thesis Analysis / Intercept Nodes</h2>
+        <textarea id="notes" rows="6" placeholder="Documenting critical path correlations and research discrepancies..."></textarea>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
